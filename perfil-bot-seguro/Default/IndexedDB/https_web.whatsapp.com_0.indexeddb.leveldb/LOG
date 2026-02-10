@@ -1,0 +1,14 @@
+2026/02/10-16:22:21.017 13e4 Reusing MANIFEST C:\Users\anita\Downloads\BotWhatsapp\perfil-bot-seguro\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb/MANIFEST-000001
+2026/02/10-16:22:21.018 13e4 Recovering log #87
+2026/02/10-16:22:21.085 13e4 Reusing old log C:\Users\anita\Downloads\BotWhatsapp\perfil-bot-seguro\Default\IndexedDB\https_web.whatsapp.com_0.indexeddb.leveldb/000087.log 
+2026/02/10-16:22:25.920 8950 Level-0 table #93: started
+2026/02/10-16:22:25.955 8950 Level-0 table #93: 1206129 bytes OK
+2026/02/10-16:22:25.961 8950 Delete type=0 #87
+2026/02/10-16:22:26.919 8950 Compacting 1@1 + 2@2 files
+2026/02/10-16:22:27.052 8950 Generated table #94@1: 51649 keys, 2227751 bytes
+2026/02/10-16:22:27.070 8950 Generated table #95@1: 6351 keys, 313851 bytes
+2026/02/10-16:22:27.070 8950 Compacted 1@1 + 2@2 files => 2541602 bytes
+2026/02/10-16:22:27.072 8950 compacted to: files[ 0 0 2 0 0 0 0 ]
+2026/02/10-16:22:27.072 8950 Delete type=2 #89
+2026/02/10-16:22:27.072 8950 Delete type=2 #90
+2026/02/10-16:22:27.072 8950 Delete type=2 #93
