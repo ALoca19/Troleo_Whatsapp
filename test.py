@@ -9,6 +9,7 @@ from webdriver_manager.chrome import ChromeDriverManager
 import time
 import os
 import random
+import datetime
 
 # Configuracion del navegador
 options = webdriver.ChromeOptions()
@@ -52,6 +53,27 @@ mensajes = [
     "luego te mando algo más serio"
 ]
 
+hora_programada = "17:03"  # Cambia a tu hora (24h format)
+
+# Función para calcular segundos hasta la hora
+def segundos_hasta_hora(hora_str):
+    ahora = datetime.datetime.now()
+    hh, mm = map(int, hora_str.split(":"))
+    target = ahora.replace(hour=hh, minute=mm, second=0, microsecond=0)
+    if target < ahora:
+        target += datetime.timedelta(days=1)
+    return (target - ahora).total_seconds()
+
+delay = segundos_hasta_hora(hora_programada)
+print(f"Esperando hasta {hora_programada} ({delay/60:.1f} min)")
+
+esperado = time.time() + delay
+while time.time() < esperado:
+    restantes = esperado - time.time()
+    print(f"Quedan {restantes/60:.1f} minutos... durmiendo 60 seg")
+    time.sleep(60)
+
+print("¡Hora de enviar! Cargando chat...")
 
 # Busca el contacto y haz clic en él
 try:
@@ -66,6 +88,8 @@ except Exception as e:
 
 # Espera a que se cargue el cuadro de mensaje y envía el mensaje
 try:
+    
+
     for mensaje in mensajes:
         mensaje_box = WebDriverWait(driver, 30).until(
             EC.presence_of_element_located((By.XPATH, "//div[@contenteditable='true' and @data-tab='10']"))
