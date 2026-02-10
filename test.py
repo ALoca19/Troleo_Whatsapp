@@ -44,7 +44,12 @@ contacto = "Pedro XD"  # Cambia esto por el nombre del contacto o grupo al que q
 mensajes = [
     "SHREK",
     "THE END",
-    "JAJAJA te estoy trolleando desde Python! 🚀"
+    "Tercer mensaje de prueba",
+    "JAJAJA te estoy trolleando desde Python!",
+    "a mira creo no jalaba por los emojis",
+    "que cosas no?",
+    "por ahora todos los mensajes que te mando son de prueba",
+    "luego te mando algo más serio"
 ]
 
 
