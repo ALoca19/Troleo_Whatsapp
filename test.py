@@ -8,6 +8,7 @@ from selenium.webdriver.support import expected_conditions as EC
 from webdriver_manager.chrome import ChromeDriverManager
 import time
 import os
+import random
 
 # Configuracion del navegador
 options = webdriver.ChromeOptions()
@@ -37,7 +38,15 @@ print("Escanea el código QR para iniciar sesión en WhatsApp Web.")
 
 #cONTACTO AL QUE SE LE ENVIARÁ EL MENSAJE
 contacto = "Pedro XD"  # Cambia esto por el nombre del contacto o grupo al que quieres enviar el mensaje
-mensaje = "¡Hola! Este es un mensaje enviado automáticamente desde Selenium."  # Cambia esto por el mensaje que deseas enviar
+
+
+# Lista de mensajes (como en JS)
+mensajes = [
+    "SHREK",
+    "THE END",
+    "JAJAJA te estoy trolleando desde Python! 🚀"
+]
+
 
 # Busca el contacto y haz clic en él
 try:
@@ -52,14 +61,18 @@ except Exception as e:
 
 # Espera a que se cargue el cuadro de mensaje y envía el mensaje
 try:
-    mensaje_cuadro = WebDriverWait(driver, 30).until(
-        EC.presence_of_element_located((By.XPATH, "//div[@contenteditable='true' and @data-tab='10']"))
-    )
-    mensaje_cuadro.click()
-    mensaje_cuadro.send_keys(mensaje + Keys.ENTER)
+    for mensaje in mensajes:
+        mensaje_box = WebDriverWait(driver, 30).until(
+            EC.presence_of_element_located((By.XPATH, "//div[@contenteditable='true' and @data-tab='10']"))
+        )
+        mensaje_box.click()
+        mensaje_box.send_keys(mensaje + Keys.ENTER)
+        time.sleep(1+ random.random() * 2)  # Pequeña pausa entre mensajes
 except Exception as e:
     print("No se pudo enviar el mensaje. Asegúrate de que el cuadro de mensaje esté visible y que el contacto esté seleccionado.")
     driver.quit()
+
+    
 
 # Espera un momento para asegurarse de que el mensaje se envíe antes de cerrar el navegador
 time.sleep(5)
